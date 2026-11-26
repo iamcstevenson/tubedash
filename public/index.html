@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tubedash</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='1' y='6' width='30' height='20' rx='6' fill='%23e5352b'/><path d='M13 11v10l9-5z' fill='white'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply the saved theme before the page draws, so it doesn't flash light first
+    try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch {}
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Tubedash</div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <button class="icon-btn" id="refreshBtn" type="button" title="Check channels for new videos now" aria-label="Check for new videos now">↻</button>
+    <button class="icon-btn" id="themeBtn" type="button"></button>
+    <button class="ghost signout" id="signOut" type="button" hidden>Sign out</button>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <details class="side-box" id="sideBox" open>
+        <summary>Channels <span class="count" id="channelCount"></span></summary>
+        <form id="addForm" class="add-form">
+          <input id="addInput" type="text" placeholder="Channel link or @handle" autocomplete="off" aria-label="Add a channel">
+          <button type="submit" class="primary">Add</button>
+        </form>
+        <div class="add-msg" id="addMsg" hidden></div>
+        <ul class="channels" id="channels"></ul>
+        <details class="import">
+          <summary>Import your subscriptions</summary>
+          <ol>
+            <li>Go to <a href="https://takeout.google.com/" target="_blank" rel="noopener">Google Takeout</a>, click <b>Deselect all</b>, then tick only <b>YouTube and YouTube Music</b>.</li>
+            <li>Under <b>All YouTube data included</b>, choose only <b>subscriptions</b>, then export.</li>
+            <li>Unzip the download and pick <code>subscriptions.csv</code> here:</li>
+          </ol>
+          <input type="file" id="importFile" accept=".csv,text/csv">
+          <div class="add-msg" id="importMsg" hidden></div>
+        </details>
+      </details>
+      <div class="side-box yt-box" id="ytBox" hidden></div>
+      <div class="side-box yt-box" id="bskyBox" hidden></div>
+    </aside>
+
+    <main>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search titles, summaries and descriptions" aria-label="Search">
+        <div class="seg" id="days" role="radiogroup" aria-label="How far back">
+          <button data-value="1">24 hours</button>
+          <button data-value="7">7 days</button>
+          <button data-value="30">30 days</button>
+          <button data-value="0">All</button>
+        </div>
+        <label class="check"><input type="checkbox" id="showWatched"> Show watched</label>
+        <label class="check"><input type="checkbox" id="shorts"> Shorts</label>
+        <label class="check" id="savedWrap" hidden><input type="checkbox" id="savedOnly"> Saved only</label>
+      </div>
+      <div class="list-head">
+        <div class="view-title" id="viewTitle"></div>
+        <button type="button" class="ghost" id="markAll">Mark all watched</button>
+      </div>
+      <div class="notice" id="notice" role="status" hidden></div>
+      <button class="new-banner" id="newBanner" type="button" hidden></button>
+      <div id="list" class="list"></div>
+      <div class="list-foot">
+        <button type="button" class="ghost" id="more" hidden>Load more</button>
+        <div class="empty" id="empty" hidden></div>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="player" id="player" aria-labelledby="playerTitle">
+    <button type="button" class="player-close" id="playerClose" title="Close (Esc)" aria-label="Close the player">✕</button>
+    <div class="player-frame" id="playerFrame">
+      <div id="playerSlot"></div>
+      <div class="player-msg" id="playerMsg" hidden></div>
+    </div>
+    <div class="player-info" id="playerInfo"></div>
+  </dialog>
+
+  <dialog class="compose" id="compose" aria-labelledby="composeTitle">
+    <form method="dialog" id="composeForm">
+      <div class="compose-head">
+        <b id="composeTitle">Share on Bluesky</b>
+        <span class="as" id="composeAs"></span>
+        <label class="as" id="composePick" hidden>as <select id="composeAccount" aria-label="Post as"></select></label>
+      </div>
+      <textarea id="composeText" rows="7" aria-label="Post text" placeholder="Say something about this video (optional)"></textarea>
+      <div class="compose-count" id="composeCount" aria-live="polite"></div>
+      <div class="link-card" aria-label="Link card preview">
+        <img id="composeThumb" alt="">
+        <div class="lc-body">
+          <div class="lc-host">youtube.com</div>
+          <div class="lc-title" id="composeVideoTitle"></div>
+          <div class="lc-desc" id="composeVideoDesc"></div>
+        </div>
+      </div>
+      <div class="compose-err" id="composeErr" hidden></div>
+      <div class="compose-foot">
+        <span class="hint">Nothing is posted until you press Post.</span>
+        <button type="button" class="ghost" id="composeCancel">Cancel</button>
+        <button type="submit" class="primary" id="composePost">Post</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

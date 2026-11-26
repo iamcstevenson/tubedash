@@ -1,0 +1,18 @@
+{
+  "name": "tubedash",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Local dashboard of new videos from your YouTube channels, with a short summary of each",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/server.ts",
+    "test": "node --test --disable-warning=ExperimentalWarning tests/*.test.ts"
+  },
+  "engines": {
+    "node": ">=23.6"
+  },
+  "dependencies": {
+    "google-auth-library": "^11.3.2"
+  }
+}

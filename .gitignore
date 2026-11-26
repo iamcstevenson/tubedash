@@ -1,0 +1,19 @@
+# Installed libraries (reinstall with npm install)
+node_modules/
+
+# Your database: channels, videos, transcripts and summaries
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# OAuth client file Google offers for download: the ID and secret belong in .env instead
+client_secret_*.json
+
+# Local settings. Only the example is shared.
+.env
+.env.*
+!.env.example
+
+# macOS clutter
+.DS_Store

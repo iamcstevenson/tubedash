@@ -1,0 +1,11 @@
+# Runs deploy/backup.sh once. Started every night by tubedash-backup.timer.
+[Unit]
+Description=Tubedash nightly backup (rclone, see deploy/backup.sh)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/tubedash/deploy/backup.sh
+Nice=10
+IOSchedulingClass=idle

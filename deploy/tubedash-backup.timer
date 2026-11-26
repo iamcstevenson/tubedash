@@ -1,0 +1,11 @@
+# Nightly backup at about 10:45 UTC, give or take 15 minutes. Persistent: runs at boot if a night was missed.
+[Unit]
+Description=Nightly Tubedash backup
+
+[Timer]
+OnCalendar=*-*-* 10:45:00 UTC
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
